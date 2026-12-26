@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b25">
+  <meta name="description" content="La tua agenda scolastica: voti, medie, verifiche e organizzazione settimanale.">
+  <title>My School</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div>
+        <p class="eyebrow">LA TUA AGENDA SCOLASTICA</p>
+        <h1>My School <span>✦</span></h1>
+        <p class="sub">Organizza lo studio. Tieni sotto controllo i tuoi obiettivi.</p>
+      </div>
+      <div class="date-pill" id="todayLabel"></div>
+    </div>
+  </header>
+
+  <main>
+    <nav class="tabs" aria-label="Sezioni">
+      <button class="tab active" data-tab="dashboard">Panoramica</button>
+      <button class="tab" data-tab="grades">Voti</button>
+      <button class="tab" data-tab="timetable">Orario</button>
+      <button class="tab" data-tab="tests">Verifiche</button>
+      <button class="tab" data-tab="planner">Settimana</button>
+    </nav>
+
+    <section id="dashboard" class="view active">
+      <div class="welcome-row">
+        <div><p class="eyebrow dark">IL TUO OBIETTIVO</p><h2>La sufficienza, un passo alla volta.</h2><p class="muted">Aggiungi voti, lezioni e verifiche: My School ti aiuterà a tenere tutto in ordine.</p></div>
+        <div class="target">6<span>/10</span><small>obiettivo minimo</small></div>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>Media generale</span><strong id="overallAverage">—</strong><small>su tutte le materie con voti</small></article>
+        <article class="stat-card"><span>Materie sotto il 6</span><strong id="belowCount">0</strong><small>da tenere d'occhio</small></article>
+        <article class="stat-card"><span>Prossime verifiche</span><strong id="upcomingCount">0</strong><small>nei prossimi 14 giorni</small></article>
+      </div>
+      <div class="two-col">
+        <article class="panel">
+          <div class="panel-head"><h3>Materie da recuperare</h3><button class="text-btn" data-go="grades">Vai ai voti →</button></div>
+          <div id="dashboardSubjects" class="empty">Aggiungi i tuoi voti per vedere qui le medie.</div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><h3>Prossimi impegni</h3><button class="text-btn" data-go="tests">Vedi tutto →</button></div>
+          <div id="dashboardTests" class="empty">Non hai ancora inserito verifiche.</div>
+        </article>
+      </div>
+      <article class="panel tip-panel"><div class="tip-icon">✦</div><div><h3>Un consiglio per oggi</h3><p id="dailyTip">La costanza conta più delle maratone di studio. Anche 30 minuti fatti bene possono aiutarti.</p></div></article>
+    </section>
+
+    <section id="grades" class="view">
+      <div class="section-title"><div><p class="eyebrow dark">REGISTRO PERSONALE</p><h2>Voti e medie</h2><p class="muted">Inserisci ogni voto e controlla quanto ti manca per arrivare a 6.</p></div></div>
+      <div class="panel">
+        <h3>Aggiungi un voto</h3>
+        <form id="gradeForm" class="form-grid">
+          <label>Materia<input id="gradeSubject" list="subjectOptions" placeholder="Es. Matematica" required></label>
+          <datalist id="subjectOptions"></datalist>
+          <label>Voto<input id="gradeValue" type="number" min="1" max="10" step="0.25" placeholder="Es. 5.5" required></label>
+          <label>Data<input id="gradeDate" type="date" required></label>
+          <label>Tipo
+            <select id="gradeType"><option>Verifica</option><option>Interrogazione</option><option>Compito</option><option>Altro</option></select>
+          </label>
+          <label class="wide">Nota (facoltativa)<input id="gradeNote" maxlength="100" placeholder="Es. equazioni, capitolo 3..."></label>
+          <button class="primary wide" type="submit">＋ Salva voto</button>
+        </form>
+      </div>
+      <div id="gradeSummary" class="subject-list"></div>
+    </section>
+
+    <section id="timetable" class="view">
+      <div class="section-title"><div><p class="eyebrow dark">LE TUE LEZIONI</p><h2>Orario scolastico</h2><p class="muted">Puoi inserire le lezioni giorno per giorno.</p></div></div>
+      <div class="panel">
+        <h3>Aggiungi una lezione</h3>
+        <form id="lessonForm" class="form-grid">
+          <label>Giorno<select id="lessonDay"><option value="1">Lunedì</option><option value="2">Martedì</option><option value="3">Mercoledì</option><option value="4">Giovedì</option><option value="5">Venerdì</option><option value="6">Sabato</option></select></label>
+          <label>Materia<input id="lessonSubject" placeholder="Es. Matematica" required></label>
+          <label>Ora di inizio<input id="lessonStart" type="time" value="08:00" required></label>
+          <label>Ora di fine<input id="lessonEnd" type="time" value="09:00" required></label>
+          <label>Aula (facoltativa)<input id="lessonRoom" placeholder="Es. 2B"></label>
+          <button class="primary" type="submit">＋ Aggiungi lezione</button>
+        </form>
+      </div>
+      <div id="timetableGrid" class="week-grid"></div>
+    </section>
+
+    <section id="tests" class="view">
+      <div class="section-title"><div><p class="eyebrow dark">DATE DA RICORDARE</p><h2>Verifiche e interrogazioni</h2><p class="muted">Segna le prove in arrivo per distribuire il ripasso.</p></div></div>
+      <div class="panel">
+        <h3>Nuova verifica</h3>
+        <form id="testForm" class="form-grid">
+          <label>Materia<input id="testSubject" placeholder="Es. Fisica" required></label>
+          <label>Data<input id="testDate" type="date" required></label>
+          <label>Tipo<select id="testType"><option>Verifica</option><option>Interrogazione</option><option>Consegna</option></select></label>
+          <label>Argomento<input id="testTopic" placeholder="Es. Moto rettilineo"></label>
+          <button class="primary wide" type="submit">＋ Aggiungi impegno</button>
+        </form>
+      </div>
+      <div id="testList" class="test-list"></div>
+    </section>
+
+    <section id="planner" class="view">
+      <div class="section-title"><div><p class="eyebrow dark">PIANIFICA CON ANTICIPO</p><h2>La tua settimana</h2><p class="muted">Il piano usa le verifiche inserite e dà priorità alle materie sotto il 6.</p></div></div>
+      <div class="panel planner-controls">
+        <label>Ore di studio disponibili al giorno
+          <select id="studyHours"><option value="1">1 ora</option><option value="1.5">1 ora e mezza</option><option value="2" selected>2 ore</option><option value="2.5">2 ore e mezza</option><option value="3">3 ore</option></select>
+        </label>
+        <label>Giorni di palestra
+          <input id="gymDays" value="Lunedì, mercoledì e venerdì" placeholder="Es. lunedì e giovedì">
+        </label>
+        <button id="generatePlan" class="primary">Genera / aggiorna la settimana</button>
+      </div>
+      <div class="notice">Il piano è un suggerimento modificabile: controlla sempre i compiti assegnati dai professori e gli orari reali della tua scuola.</div>
+      <div id="weeklyPlan" class="plan-grid"></div>
+    </section>
+
+    <footer>
+      <p>My School · I tuoi dati restano salvati in questo browser.</p>
+      <div class="footer-actions"><button id="exportData" class="text-btn">Esporta backup</button><label class="text-btn import-label">Importa backup<input id="importData" type="file" accept="application/json"></label><button id="resetData" class="text-btn danger-text">Cancella dati</button></div>
+    </footer>
+  </main>
+  <div id="toast" role="status" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
